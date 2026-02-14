@@ -1,0 +1,16 @@
+
+.border {
+    border-color: var(--border);
+}
+
+.border-primary{
+    border-color: var(--primary);
+}
+
+.border-secondary {
+    border-color: var(--secondary);
+}
+
+.border-t-tertiary {
+    border-top-color: var(--tertiary);
+}

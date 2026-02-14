@@ -1,0 +1,122 @@
+button {
+    @apply px-2 py-1 sm:px-4 sm:py-2 cursor-pointer rounded-full transition-all duration-300 ease-in-out;
+    background-color: var(--tertiary);
+    color: var(--background);
+}
+
+select {
+    @apply px-2 py-2 cursor-pointer border;
+    background-color: var(--background);
+    color: var(--foreground);
+    border-color: var(--secondary);
+    background-position: calc(100% - 20px) center;
+    padding-right: 2rem;
+}
+
+input {
+    @apply px-2 py-2 text-xs max-w-[280px] sm:max-w-[480px] border;
+    background-color: var(--background);
+    color: var(--foreground);
+    border-color: var(--secondary);
+}
+
+label {
+    @apply p-0;
+}
+
+
+button:hover:not(:disabled) {
+    background-color: var(--secondary);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button.highlight {
+    @apply border-foreground;
+}
+
+button[role="tab"] {
+    @apply px-2 py-1 bg-foreground/20 cursor-pointer;
+}
+
+button[data-state="active"] {
+    @apply bg-foreground border border-foreground shadow-none;
+}
+
+.field {
+    @apply flex flex-col gap-y-1;
+}
+
+.field + .field:not(.trade .field) {
+    @apply pt-4;
+}
+
+.trade {
+    & button {
+        @apply p-3 sm:px-4 sm:py-2;
+    }
+
+    & select {
+        @apply px-3 py-4 sm:px-2 sm:py-2;
+    }
+
+    & input {
+        @apply px-3 py-4 sm:px-2 sm:py-2;
+    }
+}
+
+/* Range input slider styles */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--border);
+    outline: none;
+    max-width: none;
+}
+
+/* Slider thumb styles */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: background 0.15s ease;
+    border: none;
+}
+
+/* Slider thumb hover state */
+input[type="range"]::-webkit-slider-thumb:hover {
+    background: var(--border);
+    opacity: 0.9;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+    background: var(--border);
+    opacity: 0.9;
+}
+
+/* Class for accent-colored slider thumb */
+.slider-thumb-accent::-webkit-slider-thumb {
+    background-color: var(--border);
+}
+
+.slider-thumb-accent::-moz-range-thumb {
+    background-color: var(--border);
+}

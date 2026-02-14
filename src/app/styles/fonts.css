@@ -1,0 +1,190 @@
+@font-face {
+    font-family: 'cako';
+    src: url('/fonts/cako/Cako-Regular.eot') format('eot');
+    src: url('/fonts/cako/Cako-Regular.woff') format('woff2');
+    src: url('/fonts/cako/Cako-Regular.woff2') format('woff');
+}
+
+@font-face {
+    font-family: 'dahlia-medium';
+    src: url('/fonts/dahlia/Dahlia-Medium.eot') format('eot');
+    src: url('/fonts/dahlia/Dahlia-Medium.woff') format('woff2');
+    src: url('/fonts/dahlia/Dahlia-Medium.woff2') format('woff');
+}
+
+@font-face {
+    font-family: 'matter';
+    src: url('/fonts/matter/Matter-Regular.woff') format('woff2');
+    src: url('/fonts/matter/Matter-Regular.woff2') format('woff');
+}
+
+@font-face {
+    font-family: 'matter-medium';
+    src: url('/fonts/matter/Matter-Medium.woff') format('woff2');
+    src: url('/fonts/matter/Matter-Medium.woff2') format('woff');
+}
+
+@font-face {
+    font-family: 'matter-semibold';
+    src: url('/fonts/matter/Matter-SemiBold.woff') format('woff2');
+    src: url('/fonts/matter/Matter-SemiBold.woff2') format('woff');
+}
+
+@font-face {
+    font-family: 'ramillas-medium';
+    src: url('/fonts/ramillas/ramillas-medium.woff') format('woff2');
+    src: url('/fonts/ramillas/ramillas-medium.woff2') format('woff');
+}
+
+@font-face {
+    font-family: 'priori-regular';
+    src: url('/fonts/priori/PrioriSansOT-Regular.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'priori-bold';
+    src: url('/fonts/priori/PrioriSansOT-Bold.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'priori-black';
+    src: url('/fonts/priori/PrioriSansOT-Black.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'fira-light';
+    src: url('/fonts/Fira_Code/FiraCode-Light.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'fira-regular';
+    src: url('/fonts/Fira_Code/FiraCode-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'fira-medium';
+    src: url('/fonts/Fira_Code/FiraCode-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'fira-semibold';
+    src: url('/fonts/Fira_Code/FiraCode-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'fira-bold';
+    src: url('/fonts/Fira_Code/FiraCode-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'material-icons';
+    font-style: normal;
+    font-weight: normal;
+    src: url('/fonts/material-design-icons/material.ttf');
+}
+
+@font-face {
+    font-family: 'titillium-extra-light';
+    src: url('/fonts/titillium/TitilliumWeb-ExtraLight.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'titillium-light';
+    src: url('/fonts/titillium/TitilliumWeb-Light.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'titillium-regular';
+    src: url('/fonts/titillium/TitilliumWeb-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'titillium-semibold';
+    src: url('/fonts/titillium/TitilliumWeb-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'berkeley-regular';
+    src: url('/fonts/berkeley-mono/BerkeleyMono-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'berkeley-bold';
+    src: url('/fonts/berkeley-mono/BerkeleyMono-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'dm-mono-regular';
+    src: url('/fonts/DMMono-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'dm-mono-bold';
+    src: url('/fonts/DMMono-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: "PPNikkeiPacific-Ultrabold";
+    src: url("/fonts/pp-nikkei-pacific/PPNikkeiPacific-Ultrabold.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+.font-pp-nikkei {
+    font-family: "PP Nikkei Pacific", system-ui, sans-serif;
+}
+
+.font-pp-nikkei-ultrabold {
+    font-family: "PPNikkeiPacific-Ultrabold", "PP Nikkei Pacific", system-ui, sans-serif;
+    font-weight: 900;
+}
+
+
+.dm-mono-regular {
+    font-family: dm-mono-regular, arial, sans-serif;
+}
+
+.dm-mono-bold {
+    font-family: dm-mono-bold, arial, sans-serif;
+}
+
+.berkeley-regular {
+    font-family: berkeley-regular, arial, sans-serif;
+}
+
+.berkeley-bold {
+    font-family: berkeley-bold, arial, sans-serif;
+}
+
+.material-icons {
+    font-family: material-icons;
+}
+
+.matter-medium {
+    font-family: matter-medium, arial, sans-serif;
+}
+
+.matter-semibold {
+    font-family: matter-semibold, arial, sans-serif;
+}
+
+.dahlia-medium {
+    font-family: 'dahlia-medium', arial, sans-serif;
+}
+
+.cako {
+    font-family: 'cako', arial, sans-serif;
+}
+
+.fira-regular {
+    font-family: fira-regular, arial, sans-serif;
+}
+
+.fira-medium {
+    font-family: fira-medium, arial, sans-serif;
+}
+
+.fira-bold {
+    font-family: fira-bold, arial, sans-serif;
+}

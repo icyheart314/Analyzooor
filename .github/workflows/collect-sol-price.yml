@@ -1,0 +1,62 @@
+name: Collect SOL Price
+
+on:
+  schedule:
+    # Run every 5 minutes
+    - cron: '*/5 * * * *'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  collect-sol-price:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Fetch SOL Price and Insert to Database
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          # SOL mint address
+          SOL_MINT="So11111111111111111111111111111111111111112"
+
+          echo "🔍 Fetching SOL price from Jupiter API..."
+
+          # Try Jupiter API first
+          jupiter_response=$(curl -s "https://lite-api.jup.ag/price/v3?ids=${SOL_MINT}")
+          price=$(echo "$jupiter_response" | jq -r ".\"${SOL_MINT}\".usdPrice // 0")
+          source="Jupiter"
+
+          # If Jupiter fails, try DexScreener
+          if [ "$price" == "0" ] || [ "$price" == "null" ]; then
+            echo "⚠️  Jupiter failed, trying DexScreener..."
+            dex_response=$(curl -s "https://api.dexscreener.com/latest/dex/tokens/${SOL_MINT}")
+            price=$(echo "$dex_response" | jq -r '.pairs[0].priceUsd // 0')
+            source="DexScreener"
+          fi
+
+          # Check if we got a valid price
+          if [ "$price" == "0" ] || [ "$price" == "null" ] || [ -z "$price" ]; then
+            echo "❌ Both APIs failed to fetch SOL price"
+            exit 1
+          fi
+
+          timestamp=$(date +%s%3N)  # Milliseconds timestamp
+
+          echo "✅ SOL Price: \$$price (from $source)"
+          echo "📅 Timestamp: $timestamp"
+
+          # Insert into PostgreSQL database
+          echo "💾 Inserting into database..."
+
+          PGPASSWORD=$(echo "$DATABASE_URL" | sed -n 's/.*:\/\/[^:]*:\([^@]*\)@.*/\1/p') \
+          psql "$DATABASE_URL" -c "
+            INSERT INTO sol_historical_prices (timestamp, price)
+            VALUES ($timestamp, $price)
+            ON CONFLICT (timestamp) DO UPDATE SET price = $price;
+          "
+
+          if [ $? -eq 0 ]; then
+            echo "✅ Successfully collected SOL price: \$$price from $source"
+          else
+            echo "❌ Failed to insert into database"
+            exit 1
+          fi

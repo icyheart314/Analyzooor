@@ -1,0 +1,43 @@
+/* Heading style extensions */
+h1, h2 {
+    position: relative;
+    display: inline-block;
+}
+
+h1 {
+    @apply text-lg sm:text-2xl uppercase;
+    /*font-family: 'matter-semibold', monospace;*/
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+}
+
+h2 {
+    @apply text-xl my-4 tracking-wide;
+    /*font-family: 'matter-semibold', monospace;*/
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    /*color: var(--secondary);*/
+}
+
+h4 {
+    @apply uppercase;
+    color: var(--accent);
+}
+
+p, ul, li, div, span, button, input, textarea {
+    @apply text-xs;
+}
+
+.text-primary {
+    color: var(--primary);
+}
+.text-secondary {
+    color: var(--secondary);
+}
+.text-tertiary {
+    color: var(--tertiary);
+}
+.text-accent {
+    color: var(--accent);
+}

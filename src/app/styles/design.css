@@ -1,0 +1,40 @@
+.site-logo {
+    font-family: "matter-semibold", system-ui, sans-serif;
+    @apply text-blue-500;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1; /* Tighter line height for logo */
+    font-feature-settings: "ss01" on, "ss02" on; /* Optional: Enable stylistic alternates if the font supports them */
+}
+
+.bg-logo {
+    background-image: url('/whaleooor/images/pepo/pepo.png');
+}
+
+.bg-icon {
+    background-image: url('/whaleooor/images/pepo/pepo-icon.png');
+}
+.card {
+    @apply bg-background p-2 border;
+    border-color: var(--secondary);
+    color: var(--foreground);
+}
+.swap {
+    @apply flex items-center border-b gap-1 py-1 px-1.5;
+    border-color: var(--border);
+}
+.swap:last-of-type {
+    /*@apply border-b-0;*/
+}
+.ticker-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.ticker-content {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 40s linear infinite;
+}

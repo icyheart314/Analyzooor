@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Import modular styles */
+@import './styles/fonts.css';
+@import './styles/colors.css';
+@import './styles/typography.css';
+@import './styles/layout.css';
+@import './styles/design.css';
+@import './styles/cards.css';
+@import './styles/table.css';
+@import './styles/forms.css';
+@import './styles/border.css';
+@import './styles/animation.css';
+@import './styles/tabs.css';
+@import './styles/list.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background: var(--background-deeper);
+    color: var(--foreground);
+    font-family: "Berkeley Mono", monospace;
+    font-size: 16px;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-background-deeper: var(--background-deeper);
+    --color-foreground: var(--foreground);
+    --color-foreground-muted: var(--foreground-muted);
+    --color-primary: var(--primary);
+    --color-secondary: var(--secondary);
+    --color-tertiary: var(--tertiary);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-muted: var(--muted);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-buy: var(--buy);
+    --color-sell: var(--sell);
+    --color-table-header: var(--table-header);
+    --color-table-hover: var(--table-hover);
+    --color-tabs: var(--tabs);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}

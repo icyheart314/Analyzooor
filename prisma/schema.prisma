@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Swap {
+  id                  BigInt   @id @default(autoincrement())
+  swapId              String   @unique @map("swap_id")
+  timestamp           BigInt
+  feePayer            String   @map("fee_payer")
+  source              String
+  signature           String
+  description         String?
+  whaleAsset          String?  @map("whale_asset")
+  whaleSymbol         String?  @map("whale_symbol")
+  inputTokenMint      String?  @map("input_token_mint")
+  inputTokenAmount    Decimal? @map("input_token_amount")
+  inputTokenSymbol    String?  @map("input_token_symbol")
+  outputTokenMint     String?  @map("output_token_mint")
+  outputTokenAmount   Decimal? @map("output_token_amount")
+  outputTokenSymbol   String?  @map("output_token_symbol")
+  createdAt           DateTime @default(now()) @map("created_at")
+
+  @@index([timestamp])
+  @@index([inputTokenMint], map: "idx_swaps_input_token")
+  @@index([outputTokenMint], map: "idx_swaps_output_token")
+  @@index([createdAt], map: "idx_swaps_created_at")
+  @@map("swaps")
+}
+
+model User {
+  id          Int          @id @default(autoincrement())
+  telegramId  BigInt       @unique @map("telegram_id")
+  username    String?
+  createdAt   DateTime     @default(now()) @map("created_at")
+  userFilters UserFilter[]
+
+  @@index([telegramId], map: "idx_users_telegram_id")
+  @@map("users")
+}
+
+model UserFilter {
+  id          Int      @id @default(autoincrement())
+  telegramId  BigInt   @map("telegram_id")
+  filterType  String   @map("filter_type")
+  filterValue String   @map("filter_value")
+  createdAt   DateTime @default(now()) @map("created_at")
+  user        User     @relation(fields: [telegramId], references: [telegramId])
+
+  @@index([telegramId], map: "idx_user_filters_telegram_id")
+  @@index([filterType], map: "idx_user_filters_type")
+  @@map("user_filters")
+}
+
+model UniqueToken {
+  id          Int      @id @default(autoincrement())
+  tokenMint   String   @unique @map("token_mint")
+  firstSeenAt DateTime @default(now()) @map("first_seen_at")
+  tokenSymbol String?  @map("token_symbol")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([tokenMint], map: "idx_unique_tokens_mint")
+  @@map("unique_tokens")
+}
+
+model PepoInfo {
+  id          Int      @id @default(autoincrement())
+  category    String   // 'general', 'team', 'tools', 'community'
+  topic       String   // 'what_is_pepo', 'who_is_peepee', 'searchooor', etc.
+  question    String   // Natural language question
+  answer      String   @db.Text // Detailed answer
+  keywords    String[] // Search keywords for matching
+  priority    Int      @default(0) // Higher priority = shown first
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@unique([category, topic])
+  @@index([category], map: "idx_pepo_info_category")
+  @@index([topic], map: "idx_pepo_info_topic")
+  @@index([isActive], map: "idx_pepo_info_active")
+  @@map("pepo_info")
+}
